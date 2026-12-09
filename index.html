@@ -1,257 +1,376 @@
+
 <!DOCTYPE html>
-
-<html>
-  <head>
-    <style>
-    table {
-      font-family: arial, sans-serif;
-      border-collapse: collapse;
-      width: 30%;
-    }
-
-    td, th {
-      border: 1px solid #dddddd;
-      text-align: left;
-      padding: 8px;
-    }
-
-    tr:nth-child(even) {
-      background-color: #dddddd;
-    }
-  </style>
-    <style>
-  p.ex1 {
-    margin-left: 250px;
-  }
-  </style>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <title>Can Buildings Outsmart Earthquakes? The Science of Base Isolation</title>
+
   <style>
-  .mySlides {
-    display: none;
-  }
-</style>
-  <title>Base Isolation</title>
-<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-    
-  </head>
- <body style="background-color:#FFFFFF;margin-left:50px;">
-    <img src="WebBanner2026.png" alt="Banner" width="1200" height="300">
-<h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
-  <h2>Student URN: 6988640</h2> 
-<hr>
-<h2 style="font-family:calibri;"><b>Conference paper: Base Isolation</b></h2>
-<hr>
+    * { box-sizing: border-box; }
 
-<table>
-  <tr>
-    <th><h3>Table of contents</h3></th>
-  </tr>
-  <tr>
-    <td><a href="#Abstract">Abstract</a></td>
-  </tr>
-  <tr>
-    <td><a href="#Introduction">Introduction</a></td>
-  </tr>
-  <tr>
-    <td><a href="#HowBaseIsolationWorks">How base isolation works?</a></td>
-  </tr>
-  <tr>
-    <td><a href="#Types">Types of Base Isolators</a></td>
-  </tr>
-  <tr>
-    <td><a href="#Advantages">Advantages of Base Isolation</a></td>
-  </tr>
-  <tr>
-    <td><a href="#Limitations">Limitations of Base Isolation</a></td>
-  </tr>
-  <tr>
-    <td><a href="#Conclusion">Conclusion</a></td>
-  </tr>
-  <tr>
-    <td><a href="#References">References</a></td>
-  </tr>
-</table>
+    body {
+      background: #f7f5ef;
+      color: #26362f;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+      margin: 0;
+      padding: 22px;
+    }
 
-<h3 id="Abstract">Abstract</h3>
-   
-<p class="ex1">
-<pre>
-[ Base Isolation abstract here.]
-</pre>
+    main {
+      max-width: 1050px;
+      margin: 0 auto;
+      background: white;
+      padding: 28px 44px;
+      border-radius: 14px;
+      box-shadow: 0 5px 24px rgba(21,55,39,.09);
+    }
+
+    .banner {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .eyebrow {
+      color: #607167;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #20594b;
+      line-height: 1.2;
+    }
+
+    h2 {
+      color: #20594b;
+      font-size: 25px;
+      border-left: 5px solid #db925d;
+      padding-left: 12px;
+      margin-top: 32px;
+    }
+
+    p {
+      font-size: 17px;
+      margin: 14px 0;
+    }
+
+    a {
+      color: #176b61;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      color: #ad5c2d;
+    }
+
+    .toc {
+      background: #eef4ee;
+      border-radius: 12px;
+      padding: 18px 24px;
+      margin: 24px 0;
+    }
+
+    .toc a { text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .toc ul { columns: 2; padding-left: 22px; }
+    .toc li { margin: 7px 0; break-inside: avoid; }
+
+    figure {
+      margin: 24px auto;
+      text-align: center;
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    figcaption {
+      font-size: 15px;
+      color: #566a60;
+    }
+
+    .references p {
+      font-size: 15px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #edf0ec;
+    }
+
+    .status {
+      padding: 12px 14px;
+      background: #edf4ef;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+
+    button {
+      background: #20594b;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    video {
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 650px) {
+      body { padding: 8px; }
+      main { padding: 18px; }
+      .toc ul { columns: 1; }
+    }
+  </style>
+</head>
+
+<body>
+<main>
+
+<img class="banner" src="WebBanner2026.png"
+     alt="University of Surrey conference banner">
+
+<p class="eyebrow">
+ENG0018 Computer Laboratory 2026/27
 </p>
 
-<h3 id="Introduction">Introduction</h3>
-
-
-<p class="ex1">
-<pre id="Introduction_InText" style="white-space:pre-wrap;">
-One method that helps improve a building's ability to withstand earthquakes is base isolation, which helps to minimize the movement transferred from foundation to the building. The purpose of this article is to investigate how effective base isolation is in protecting buildings during earthquakes . However it success depends on the buildings designs and characteristics of the earthquakes . This article will begin by discussing how base isolation works and describing varies type of isolators ,followed  by the discussion of their  advantage and limitations in earthquake resistance budlings design .
-</pre>
+<p class="eyebrow">
+Student URN: 6988640
 </p>
 
-<h3 id="HowBaseIsolationWorks">How base isolation works?</h3>
+<h1 id="article-title">
+Can Buildings Outsmart Earthquakes? The Science of Base Isolation
+</h1>
 
-<pre id="Works_InText" style="white-space:pre-wrap;">
-During an earthquake , seismic waves can cause the ground to shake making the building to vibrate and generate force within their structure . Isolation devices called base isolators are installed between base of the building and building above enabling controlled motion during earthquake vibrations . In conventional  buildings earthquake motion is transmitted directly through foundation into building ,making the structure to vibrate . However base isolated buildings use flexible device that enables controlled horizontal movement which can minimize the impact of ground shaking . This alters how structure responds to earthquake vibrations and can minimize the forces acting on the building . Damping helps minimise structural vibrations by dissipating energy . 
-Base isolation increases the natural period of a building by making its support system more flexible (Warn and Ryan, 2012; Zhu et al., 2023).
+<nav class="toc">
+  <strong>Table of contents</strong>
+  <ul>
+    <li><a href="#Abstract">Abstract</a></li>
+    <li><a href="#Introduction">Introduction</a></li>
+    <li><a href="#HowBaseIsolationWorks">How base isolation works?</a></li>
+    <li><a href="#Types">Types of Base Isolators</a></li>
+    <li><a href="#Advantages">Advantages of Base Isolation</a></li>
+    <li><a href="#Limitations">Limitations of Base Isolation</a></li>
+    <li><a href="#Conclusion">Conclusion</a></li>
+    <li><a href="#References">References</a></li>
+    <li><a href="#Presentation">Presentation</a></li>
+  </ul>
+</nav>
 
+<h2 id="Abstract">Abstract</h2>
 
-</pre>
-<img src="image1.png" alt="Comparison between conventional and base-isolated buildings" width="650">
- 
 <p>
-Figure 1 shows the comparison between conventional building and base isolated building ,showing how base isolators enable controlled horizontal movement during earthquakes .
+[Write your final abstract here before submitting.]
+</p>
+
+<h2 id="Introduction">Introduction</h2>
+
+<p>
+Although earthquakes cannot be avoided, civil engineers can design buildings to be more resistant to seismic motion. One method that helps improve a building's ability to withstand earthquakes is base isolation, which minimises the movement transferred from the foundation to the building. Earthquake-resistant design is important because it can save lives, decrease structural damage and prevent collapse during severe earthquakes. The purpose of this article is to investigate how effective base isolation is in protecting buildings during earthquakes. Its success depends on building design and earthquake characteristics. This article discusses how base isolation works, different types of isolators, and their advantages and limitations in earthquake-resistant building design (<a href="#ref-warn">Warn and Ryan, 2012</a>).
+</p>
+
+<h2 id="HowBaseIsolationWorks">
+How base isolation works?
+</h2>
+
+<p>
+During an earthquake, seismic waves cause the ground to shake, making buildings vibrate and generating forces within their structures. Base isolation is an engineering method designed to protect buildings from earthquakes. Isolation devices, called base isolators, are installed between the foundation and the building above, allowing controlled movement. In conventional buildings, ground motion is transmitted directly through the foundation into the structure. However, base-isolated buildings use flexible devices that allow horizontal movement and reduce the impact of shaking. Base isolation increases a building's natural period (the time taken to complete one vibration) by making its support system more flexible. This changes how the structure responds to earthquake vibrations and can reduce seismic forces. Damping also helps minimise vibrations by dissipating energy and controlling excessive movement. Together, the increased natural period and damping can make the building respond less strongly to ground shaking (<a href="#ref-warn">Warn and Ryan, 2012</a>; <a href="#ref-zhu">Zhu et al., 2023</a>).
+</p>
+
+<figure>
+  <img src="image1.png"
+       alt="Comparison between conventional and base-isolated buildings">
+  <figcaption>
+    Figure 1 compares a conventional building with a base-isolated building, showing how isolators enable controlled horizontal movement during earthquakes.
+  </figcaption>
+</figure>
+
+<p>
+By allowing this movement and minimising vibrations, base isolation can reduce the risk of structural damage.
+</p>
+
+<h2 id="Types">Types of Base Isolators</h2>
+
+<p>
+Various types of base isolators are used depending on structural design and the required level of protection.
 </p>
 
 <p>
-By enabling controlled horizontal movement and minimizing building vibrations ,base isolation can improve the ability of buildings to resist earthquake force and reduce risk of damage
-</p>
-<h3 id="Types">Types of Base Isolators</h3>
-  <p id="Types_InText">
-    Laminated rubber bearings are made of alternating layers of rubber and steel .The rubber allows horizontal flexibility whereas steel layer help withstand weight of the building
-Lead-rubber bearings are similar to laminated rubber bearings but have lead core in the center. The lead core dissipates earthquake energy through deformation helping to control excessive vibrations .
-Friction pendulum systems use curved surfaces that allow sliding to allow horizontal movement during earthquakes. Friction dissipates energy, while the curved surface helps the building to return toward its initial position (Zayas, Low and Mahin, 1990).
-Rubber bearing depends on flexibility while friction pendulum systems use sliding surfaces to limit earthquake forces.
-Engineers  choose various types of base isolators based on factors such as weight of the structure ,building design and predicted earthquake conditions .
-Lead-rubber bearings also contain a lead core, which helps dissipate earthquake energy during deformation (Warn and Ryan, 2012).
-</p>
-   <h3 id="Advantages">Advantages of Base Isolation</h3>
-   <p id="Advantages_InText">
-     By allowing controlled horizontal movement, base isolators can reduce the forces affecting the building during earthquakes. By reducing the earthquake forces acting on a building, base isolation can minimise structural damage to important components such as columns, beams and walls. Base isolation can also Increase protection of occupants and reduce equipment damage inside the buildings by minimising  the vibrations transmitted through the structure. This is especially useful for hospitals, where sensitive medical equipment could be harmed during earthquakes. Another benefit of base isolation is that it can help essential buildings continue operating, after earthquakes by reducing structural damage and protecting equipment.
-Çelebi (1996) reported that the highest storey drift ratio of the base-isolated USC hospital was limited to10% of the allowable limit during the 1994 Northridge earthquake, helping explain why no damage to the building's structure.
-This is particularly important for hospitals, where maintaining essential services can help protect people's lives.
-</p>
-   <h3 id="Limitations">Limitations of Base Isolation</h3>
-    <p id="Limitations_InText">
-      One disadvantage of base isolation is expensive installation, as specialized materials and engineering techniques are needed . Base isolation may not be appropriate for all buildings because its performance is influenced by factors such as building height, structural design and foundation conditions. Without adequate clearance, the building may collide with nearby building , potentially causing damage. The effectiveness of base isolation can also rely  on earthquake characteristics, including the intensity, frequency and duration of ground shaking. Incorrect installation or inadequate maintenance may limit their performance and raise  the risk of structural damage.
-Base isolation can increase the horizontal displacement experienced at the isolation level, meaning that sufficient space must be provided to accommodate this movement (Warn and Ryan, 2012).
-In general, these disadvantages highlight although base isolation can improve earthquake resistance, its effectiveness depends on appropriate structural design, seismic conditions and regular maintenance.
-</p>
-   <h3 id="Conclusion">Conclusion</h3>
-  <p id="Conclusion_InText">
-    This article has explored how base isolation improved the earthquake resistance of buildings . Base isolation works by allowing buildings to control horizontal movement and increasing a building's natural period, base isolation can reduce the seismic forces transmitted from the ground into the building . The key benefits of base isolation include  limiting structural damage, improving occupant safety and helping essential buildings remain operational after earthquakes. Despite these advantages, base isolation has certain limitations such as expensive installation the need for Sufficient clearance for movement and varying effectiveness depending on earthquake conditions. Taking both the advantages and limitations into consideration, base isolation can significantly improve buildings earthquake resistance, provided that the system is appropriately designed for the structure and expected seismic conditions.
-  
+Laminated rubber bearings contain alternating layers of rubber and steel. Rubber provides horizontal flexibility, while steel supports the building's weight.
 </p>
 
-<h3 id="References">References</h3>
+<p>
+Lead-rubber bearings are similar but contain a lead core. This core dissipates earthquake energy through deformation, helping control excessive vibrations.
+</p>
 
+<p>
+Friction pendulum systems use curved sliding surfaces that allow horizontal movement. Friction dissipates energy, while the curved surface helps return the building towards its initial position (<a href="#ref-zayas">Zayas, Low and Mahin, 1990</a>).
+</p>
+
+<p>
+All three systems allow controlled horizontal movement, but rubber bearings rely on flexibility whereas friction pendulum systems rely on sliding surfaces.
+</p>
+
+<p>
+Engineers choose isolators based on building weight, structural design and predicted earthquake conditions. The most appropriate system depends on the building's requirements, since each isolator uses a different mechanism to provide flexibility and reduce earthquake forces.
+</p>
+
+<p>
+The flexibility of laminated rubber bearings and energy dissipation from lead-rubber bearings are discussed by <a href="#ref-warn">Warn and Ryan (2012)</a>.
+</p>
+
+<h2 id="Advantages">Advantages of Base Isolation</h2>
+
+<p>
+Base isolation provides several advantages by limiting the seismic forces transferred to buildings. Controlled horizontal movement can reduce damage to important structural components such as columns, beams and walls. By minimising vibrations, isolation also improves occupant safety and protects equipment inside buildings. This is especially valuable for hospitals, where sensitive medical equipment could be damaged during earthquakes. This matters where vulnerable patients cannot evacuate quickly and safely. Another important benefit is helping essential buildings, including hospitals and emergency facilities, remain operational after an earthquake by reducing structural and equipment damage.
+</p>
+
+<p>
+A study of the USC hospital during the 1994 Northridge earthquake found that its base isolation system helped prevent structural damage (<a href="#ref-celebi">Çelebi, 1996</a>).
+</p>
+
+<p>
+<a href="#ref-celebi">Çelebi (1996)</a> reported that the hospital's highest storey drift ratio was limited to 10% of the allowable limit during the earthquake, helping explain its successful structural performance.
+</p>
+
+<p>
+These findings highlight how base isolation can protect occupants, equipment and essential services, although performance depends on the building design and earthquake conditions.
+</p>
+
+<h2 id="Limitations">Limitations of Base Isolation</h2>
+
+<p>
+Despite these advantages, base isolation has limitations. Installation can be expensive because specialised materials and engineering techniques are needed; routine inspection and maintenance may also increase costs. It may not suit every building because performance depends on height, structural design and foundation conditions. Some structures need significant modifications to accommodate isolators. Base-isolated buildings also require sufficient clearance around their foundations for sideways movement. Without this space, they may collide with neighbouring buildings and suffer damage. Effectiveness also depends on earthquake intensity, frequency and duration. Certain conditions can cause large isolator movements, reducing performance. Careful design, correct installation and regular maintenance are therefore essential to reduce the risk of structural damage and ensure reliable performance during earthquakes.
+</p>
+
+<p>
+Base isolation can increase horizontal displacement at the isolation level, so sufficient space must be provided for movement (<a href="#ref-warn">Warn and Ryan, 2012</a>).
+</p>
+
+<p>
+Overall, these disadvantages show that effective base isolation depends on appropriate structural design, seismic conditions and regular maintenance.
+</p>
+
+<h2 id="Conclusion">Conclusion</h2>
+
+<p>
+This article has explored how base isolation improves the earthquake resistance of buildings. By allowing controlled horizontal movement and increasing a building's natural period, it can reduce seismic forces transmitted from the ground into the structure. Its main benefits include limiting structural damage, improving occupant safety, protecting equipment and helping essential buildings remain operational. However, installation costs, the need for sufficient movement clearance and varying effectiveness under different earthquake conditions are important limitations. Considering both its advantages and limitations, base isolation is a valuable engineering method that can improve building safety and minimise earthquake-related damage when the system is appropriately designed, installed and maintained.
+</p>
+
+<h2 id="References">References</h2>
+
+<div class="references">
 
 <p id="ref-celebi">
 Çelebi, M. (1996) 'Successful performance of a base-isolated hospital building during the 17 January 1994 Northridge earthquake', The Structural Design of Tall Buildings, 5(2), pp. 95–109. Available at:
-<a href="https://doi.org/10.1002/(SICI)1099-1794(199606)5:2%3C95::AID-TAL71%3E3.0.CO;2-7">Article link</a>
+<a href="https://doi.org/10.1002/(SICI)1099-1794(199606)5:2%3C95::AID-TAL71%3E3.0.CO;2-7">https://doi.org/10.1002/(SICI)1099-1794(199606)5:2%3C95::AID-TAL71%3E3.0.CO;2-7</a>
 </p>
-
-
-<p id="ref-zhu">
-Zhu, Y.-P., Lang, Z.Q., Fujita, K. and Takewaki, I. (2023) 'Analysis and design of non-linear seismic isolation systems for building structures—An overview', Frontiers in Built Environment. Available at:
-<a href="https://doi.org/10.3389/fbuil.2022.1084081">Read article</a>
-</p>
-
 
 <p id="ref-warn">
 Warn, G.P. and Ryan, K.L. (2012) 'A Review of Seismic Isolation for Buildings: Historical Development and Research Needs', Buildings, 2(3), pp. 300–325. Available at:
-<a href="https://doi.org/10.3390/buildings2030300">Article link</a>
+<a href="https://doi.org/10.3390/buildings2030300">https://doi.org/10.3390/buildings2030300</a>
 </p>
 
 <p id="ref-zayas">
 Zayas, V.A., Low, S.S. and Mahin, S.A. (1990) 'A Simple Pendulum Technique for Achieving Seismic Isolation', Earthquake Spectra, 6(2), pp. 317–333. Available at:
-<a href="https://doi.org/10.1193/1.1585573">Article link</a>
+<a href="https://doi.org/10.1193/1.1585573">https://doi.org/10.1193/1.1585573</a>
 </p>
 
-   
-<button id="colorButton">Click me to change colour</button>
+<p id="ref-zhu">
+Zhu, Y.-P., Lang, Z.Q., Fujita, K. and Takewaki, I. (2023) 'Analysis and design of non-linear seismic isolation systems for building structures—An overview', Frontiers in Built Environment, 8, article 1084081. Available at:
+<a href="https://doi.org/10.3389/fbuil.2022.1084081">https://doi.org/10.3389/fbuil.2022.1084081</a>
+</p>
 
-<script>
-  // Get a reference to the button element
-  var button = document.getElementById("colorButton");
+</div>
 
-  // Function to change the button color
-  function changeColor() {
-    // Generate a random color
-    var randomColor = "#" + Math.floor(Math.random()*16777215).toString(16);
+<h2 id="Presentation">Presentation</h2>
 
-    // Set the button's background color
-    button.style.backgroundColor = randomColor;
-  }
+<p>
+Record your five-slide presentation with audio as an MP4 and upload it to your GitHub repository.
+</p>
 
-  // Add a click event listener
-  button.addEventListener("click", changeColor);
-</script>
+<!-- After uploading your video, remove these comment markers
+and use the exact filename of your MP4:
 
+<video width="800" controls>
+  <source src="Base_Isolation_Presentation.mp4" type="video/mp4">
+</video>
 
+-->
 
-<!-- Adding last update -->
+<div class="status" id="totalWordCount">
+Calculating word count...
+</div>
 
-<div id="last-updated">Loading last update time...</div>
+<div class="status" id="last-updated">
+Loading last update time...
+</div>
 
-<!-- Verify Button -->
-<button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
-  Verify Last Modified Time
+<button onclick="verifyLastUpdatedTime()">
+Verify Last Modified Time
 </button>
 
 <script>
-  async function getLastUpdatedTime() {
-    const username = 'FEPSFY6988640';
-    const repo = 'FY6988640';
+async function getLastUpdatedTime() {
+  const username = 'FEPSFY6988640';
+  const repo = 'FY6988640';
 
-    const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+  const url = `https://api.github.com/repos/${username}/${repo}/commits`;
 
-    try {
-      const response = await fetch(url, {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/vnd.github.v3+json'
-        }
-      });
-
-      if (!response.ok) {
-        throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/vnd.github.v3+json'
       }
+    });
 
-      const commits = await response.json();
-
-      if (commits && commits.length > 0) {
-        const lastCommitDate = new Date(commits[0].commit.committer.date);
-
-        document.getElementById('last-updated').innerText =
-          `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
-      } else {
-        document.getElementById('last-updated').innerText =
-          'No commits found in the repository.';
-      }
-    } catch (error) {
-      console.error('Error fetching the last updated time:', error);
-      document.getElementById('last-updated').innerText =
-        'Error fetching update time. Please check the repository details.';
+    if (!response.ok) {
+      throw new Error(`Error fetching data: ${response.status}`);
     }
-  }
 
-  // Function to verify the last update time
-  async function verifyLastUpdatedTime() {
-    document.getElementById('last-updated').innerText = 'Verifying...';
-    await getLastUpdatedTime();
-    alert("Last modified time has been successfully verified from GitHub API.");
-  }
+    const commits = await response.json();
 
-  // Initial load to display the time
-  window.onload = getLastUpdatedTime;
+    if (commits && commits.length > 0) {
+      const lastCommitDate = new Date(commits[0].commit.committer.date);
+
+      document.getElementById('last-updated').innerText =
+        `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+    } else {
+      document.getElementById('last-updated').innerText =
+        'No commits found in the repository.';
+    }
+
+  } catch (error) {
+    console.error(error);
+    document.getElementById('last-updated').innerText =
+      'Error fetching update time. Please check the repository details.';
+  }
+}
+
+async function verifyLastUpdatedTime() {
+  document.getElementById('last-updated').innerText = 'Verifying...';
+  await getLastUpdatedTime();
+  alert("Last modified time has been successfully verified from GitHub API.");
+}
+
+window.onload = getLastUpdatedTime;
 </script>
-
-<!-- Word Count Function -->
-
-<p id="totalWordCount"></p>
-
-<hr>
-
-
 
 <script>
 function displayTotalWordCount() {
+  const title = document.getElementById('article-title');
   const start = document.getElementById('Introduction');
   const end = document.getElementById('References');
 
-  let text = '';
+  let text = title.textContent + ' ' + start.textContent;
   let element = start.nextElementSibling;
 
   while (element && element !== end) {
@@ -268,6 +387,6 @@ function displayTotalWordCount() {
 window.addEventListener('DOMContentLoaded', displayTotalWordCount);
 </script>
 
-
+</main>
 </body>
 </html>
